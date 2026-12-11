@@ -37,7 +37,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-dvh bg-[#FAF6F0] text-[#1B1410]">
+    <div className="kora-page">
       <Header onNavigate={scrollTo} />
       <main>
         <Hero onNavigate={scrollTo} />

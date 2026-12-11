@@ -16,23 +16,20 @@ export interface CoffeeLot {
   notes: string[];
   description: string;
   profile: {
-    acidity: number; // 1..5
-    sweetness: number; // 1..5
-    body: number; // 1..5
+    acidity: number;
+    sweetness: number;
+    body: number;
   };
-  pouchColor: string;
-  accentColor: string;
-  roastCurvePath: string;
   remainingPacks: number;
 }
 
 export const COFFEE_LOTS: CoffeeLot[] = [
   {
     id: 'ethiopia-guji',
-    batchCode: 'LOT 048',
+    batchCode: '№ 048',
     name: 'Эфиопия Гуджи Анасора',
     origin: 'Эфиопия',
-    region: 'Гуджи, станция Анасора',
+    region: 'Гуджи, станция мытой обработки Анасора',
     category: 'filter',
     categoryLabel: 'Фильтр',
     process: 'Мытая',
@@ -42,19 +39,16 @@ export const COFFEE_LOTS: CoffeeLot[] = [
     priceRub: 890,
     notes: ['Бергамот', 'Белый персик', 'Жасмин'],
     description:
-      'Чистая цветочная чашка с шёлковым телом и долгим персиковым послевкусием. Отлично раскрывается в воронке V60 и капельной кофеварке.',
+      'Прозрачная, почти чайная чашка без тяжести. На остывании персиковая сладость становится ярче, а в аромате остаётся свежий жасмин — именно такой кофе хочется заварить утром в керамической воронке.',
     profile: { acidity: 4, sweetness: 5, body: 2 },
-    pouchColor: '#223027',
-    accentColor: '#4A5D4E',
-    roastCurvePath: 'M 4 38 C 22 36, 36 22, 62 15 C 86 9, 108 7, 136 5',
     remainingPacks: 14,
   },
   {
     id: 'colombia-huila',
-    batchCode: 'LOT 049',
+    batchCode: '№ 049',
     name: 'Колумбия Уила Эль Параисо',
     origin: 'Колумбия',
-    region: 'Уила, 1 850 м',
+    region: 'Уила, семейная ферма на южном склоне',
     category: 'filter',
     categoryLabel: 'Фильтр',
     process: 'Анаэробная',
@@ -64,16 +58,13 @@ export const COFFEE_LOTS: CoffeeLot[] = [
     priceRub: 1050,
     notes: ['Маракуйя', 'Спелая клубника', 'Тростниковый сахар'],
     description:
-      'Яркий тропический микролот с плотной ягодной сладостью. Хорош в аэропрессе, кемексе и в холодном заваривании со льдом.',
+      'Плотный тропический микролот с длительной контролируемой ферментацией. Хорош и в классическом пуровере, и со льдом в тёплый день.',
     profile: { acidity: 5, sweetness: 5, body: 3 },
-    pouchColor: '#8E3E22',
-    accentColor: '#C2592A',
-    roastCurvePath: 'M 4 38 C 20 35, 38 19, 66 13 C 92 8, 114 6, 136 4',
     remainingPacks: 9,
   },
   {
     id: 'kenya-nyeri',
-    batchCode: 'LOT 051',
+    batchCode: '№ 051',
     name: 'Кения Ньери Киаманда',
     origin: 'Кения',
     region: 'Ньери, склон горы Кения',
@@ -86,16 +77,13 @@ export const COFFEE_LOTS: CoffeeLot[] = [
     priceRub: 960,
     notes: ['Чёрная смородина', 'Красный грейпфрут', 'Каркаде'],
     description:
-      'Сочная, хрустящая кислотность спелых ягод и аккуратная цитрусовая свежесть. Выбор для тех, кто любит выразительный фильтр.',
+      'Хрустящая ягодная кислотность, за которую так ценят кенийские сорта SL28. Если любите выразительный фильтр с чистым сухим финишем — начинайте отсюда.',
     profile: { acidity: 5, sweetness: 4, body: 3 },
-    pouchColor: '#3C2721',
-    accentColor: '#A3461D',
-    roastCurvePath: 'M 4 38 C 24 35, 42 20, 68 14 C 94 9, 114 7, 136 5',
     remainingPacks: 11,
   },
   {
     id: 'brazil-mogiana',
-    batchCode: 'LOT 044',
+    batchCode: '№ 044',
     name: 'Бразилия Можиана Серрадо',
     origin: 'Бразилия',
     region: 'Можиана, ферма Санта-Лусия',
@@ -108,19 +96,16 @@ export const COFFEE_LOTS: CoffeeLot[] = [
     priceRub: 740,
     notes: ['Жареный фундук', 'Молочный шоколад', 'Карамель'],
     description:
-      'Понятная, сладкая база на каждый день без резкой кислинки и жжёной горечи. Держит баланс в эспрессо, капучино и гейзерной кофеварке.',
+      'Спокойный кофе на каждый день без лишней кислинки и жжёной горечи. Легко настраивается в домашнем рожке, не теряется в капучино и предсказуемо ведёт себя в гейзере.',
     profile: { acidity: 2, sweetness: 4, body: 5 },
-    pouchColor: '#231914',
-    accentColor: '#8B5A3C',
-    roastCurvePath: 'M 4 38 C 24 34, 44 22, 74 12 C 98 6, 118 4, 136 3',
     remainingPacks: 26,
   },
   {
     id: 'guatemala-antigua',
-    batchCode: 'LOT 046',
+    batchCode: '№ 046',
     name: 'Гватемала Антигуа Флорес',
     origin: 'Гватемала',
-    region: 'Антигуа, вулканические почвы',
+    region: 'Долина Антигуа, вулканические почвы',
     category: 'espresso',
     categoryLabel: 'Эспрессо',
     process: 'Мытая',
@@ -130,16 +115,13 @@ export const COFFEE_LOTS: CoffeeLot[] = [
     priceRub: 820,
     notes: ['Тёмный шоколад', 'Печёное яблоко', 'Миндаль'],
     description:
-      'Бархатистый эспрессо с карамельной сладостью и тонкой фруктовой искрой. Прекрасно ведёт себя в домашнем рожке и автоматических кофемашинах.',
+      'Бархатистый эспрессо с карамельной основой и мягкой яблочной сладостью. Подходит и под автоматические кофемашины.',
     profile: { acidity: 3, sweetness: 4, body: 4 },
-    pouchColor: '#2F261F',
-    accentColor: '#C2592A',
-    roastCurvePath: 'M 4 38 C 26 34, 48 21, 76 12 C 102 6, 120 5, 136 3',
     remainingPacks: 19,
   },
   {
     id: 'drip-morning-box',
-    batchCode: 'DRIP 012',
+    batchCode: 'ДРИП 012',
     name: 'Набор дрипов «Утро в дороге»',
     origin: '3 страны',
     region: 'Эфиопия · Кения · Коста-Рика',
@@ -150,13 +132,10 @@ export const COFFEE_LOTS: CoffeeLot[] = [
     scaScore: '86.80',
     weightLabel: '10 × 12 г',
     priceRub: 1190,
-    notes: ['Ягоды', 'Слива', 'Цветочный мёд'],
+    notes: ['Слива', 'Ягоды', 'Цветочный мёд'],
     description:
-      'Десять фильтр-пакетов со свежим помолом под газовым заполнением. Нужна только кружка и горячая вода — дома, в поезде или в офисе.',
+      'Десять фильтр-пакетов, смолотых и запаянных в день обжарки. Достаточно высокой кружки и горячей воды — в поезде, командировке или на кухне без весов.',
     profile: { acidity: 4, sweetness: 4, body: 3 },
-    pouchColor: '#3A4A3D',
-    accentColor: '#4A5D4E',
-    roastCurvePath: 'M 4 38 C 22 36, 40 22, 68 15 C 94 9, 114 7, 136 5',
     remainingPacks: 18,
   },
 ];
@@ -196,7 +175,7 @@ export const SUBSCRIPTION_PROFILES: Array<{
   {
     id: 'mix',
     title: 'Микс 50/50',
-    subtitle: 'Половина под фильтр, половина под рожок',
+    subtitle: 'Половина под воронку, половина под рожок',
     basePricePer250: 860,
   },
 ];
@@ -223,11 +202,11 @@ export const SUBSCRIPTION_FREQUENCIES: Array<{
   id: SubscriptionFrequency;
   label: string;
   perMonth: number;
-  badge?: string;
+  note: string;
 }> = [
-  { id: 'weekly', label: 'Раз в неделю', perMonth: 4 },
-  { id: 'biweekly', label: 'Раз в 2 недели', perMonth: 2, badge: 'Популярно' },
-  { id: 'monthly', label: 'Раз в месяц', perMonth: 1 },
+  { id: 'weekly', label: 'Раз в неделю', perMonth: 4, note: '4 отправки в месяц' },
+  { id: 'biweekly', label: 'Раз в 2 недели', perMonth: 2, note: 'Оптимальный ритм' },
+  { id: 'monthly', label: 'Раз в месяц', perMonth: 1, note: '1 отправка в месяц' },
 ];
 
 export function calculateSubscription(config: SubscriptionConfig) {
@@ -267,7 +246,7 @@ export function formatRub(amount: number): string {
 
 export function getNextRoastInfo(): { dayLabel: string; shortDate: string } {
   const now = new Date();
-  const day = now.getDay(); // 0=Sun, 2=Tue, 5=Fri
+  const day = now.getDay();
   const daysToTue = (2 - day + 7) % 7;
   const daysToFri = (5 - day + 7) % 7;
 
@@ -302,29 +281,29 @@ export function getNextRoastInfo(): { dayLabel: string; shortDate: string } {
   };
 }
 
-export const ROASTERY_ADVANTAGES = [
+export const ROASTERY_NOTES = [
   {
-    id: 'roaster',
-    index: '01',
-    title: 'Обжарка на Giesen W15A',
-    text: 'Ведём каждую партию по температурной кривой и проверяем цвет зерна спектрофотометром — вкус не скачет от пачки к пачке.',
+    roman: 'I',
+    title: 'Чугунный барабан Giesen W15A',
+    subtitle: 'Точность кривой до 0,1 °C',
+    text: 'Мы записываем профиль каждой обжарки и сверяем степень развития по колориметру. Когда вы заказываете любимый сорт повторно, в чашке оказывается тот же вкус — без случайных провалов в горечь.',
   },
   {
-    id: 'harvest',
-    index: '02',
-    title: 'Только свежий урожай',
-    text: 'Закупаем микролоты текущего сезона с оценкой от 85 баллов. Зелёное зерно хранится в климат-камере и не залеживается на складе.',
+    roman: 'II',
+    title: 'Только текущий урожай',
+    subtitle: 'Хранение в прохладном складе',
+    text: 'Зелёное зерно стареет быстрее, чем кажется. Закупаем небольшие лоты на сезон вперёд, а не держим мешки годами.',
   },
   {
-    id: 'dispatch',
-    index: '03',
-    title: 'Отправка в течение 24 часов',
-    text: 'Жарим по вторникам и пятницам, даём зерну остыть и сразу передаём в доставку в герметичных пачках с дегазационным клапаном.',
+    roman: 'III',
+    title: 'Два обжарочных дня в неделю',
+    subtitle: 'Вторник и пятница',
+    text: 'Зерно остывает в лотке, сразу уходит в пачку с дегазационным клапаном и в течение суток передаётся курьеру. Пока посылка едет, кофе как раз успевает отдохнуть и подойти к пику аромата.',
   },
   {
-    id: 'recipe',
-    index: '04',
-    title: 'Карточка рецепта в посылке',
-    text: 'К каждому лоту прикладываем понятную шпаргалку: размер помола, температуру воды и граммовку для воронки, турки или рожка.',
+    roman: 'IV',
+    title: 'Рецепт внутри каждой посылки',
+    subtitle: 'Без сложных терминов',
+    text: 'Вкладываем простую печатную карточку: вес, помол, температура воды и время пролива именно под эту партию.',
   },
 ] as const;

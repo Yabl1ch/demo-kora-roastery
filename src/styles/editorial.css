@@ -1,0 +1,1762 @@
+/* ==========================================================================
+   KORA ROASTERY — Warm Book-Editorial Stylesheet (Anthropic / Claude palette)
+   ========================================================================== */
+
+:root {
+  --paper: #F5F2EB;
+  --paper-deep: #ECE7DC;
+  --paper-card: #FAF8F3;
+  --ink: #1A1916;
+  --ink-soft: #4F4C45;
+  --ink-muted: #78736A;
+  --accent: #D97757;
+  --accent-hover: #C46242;
+  --accent-tint: rgba(217, 119, 87, 0.11);
+  --olive: #4E5E4F;
+  --olive-tint: rgba(78, 94, 79, 0.12);
+  --rule: rgba(26, 25, 22, 0.13);
+  --rule-subtle: rgba(26, 25, 22, 0.08);
+  --rule-strong: rgba(26, 25, 22, 0.28);
+
+  --font-serif: "Lora", Georgia, "Times New Roman", serif;
+  --font-sans: "Golos Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --container-max: 1200px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+  scroll-behavior: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: rgba(217, 119, 87, 0.22);
+  color: var(--ink);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+dl,
+dd,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+.kora-page {
+  min-height: 100dvh;
+  background-color: var(--paper);
+}
+
+.kora-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (min-width: 768px) {
+  .kora-container {
+    padding: 0 40px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Blur-to-Sharp Reveal Mechanics
+   -------------------------------------------------------------------------- */
+
+.reveal {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(16px);
+  transition:
+    opacity 680ms var(--ease-editorial),
+    filter 680ms var(--ease-editorial),
+    transform 680ms var(--ease-editorial);
+  will-change: opacity, filter, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+@keyframes heroBlurReveal {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.hero-reveal {
+  animation: heroBlurReveal 640ms var(--ease-editorial) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .hero-reveal {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Shared Interactive Primitives
+   -------------------------------------------------------------------------- */
+
+.kora-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.kora-eyebrow--accent {
+  color: var(--accent);
+}
+
+.kora-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.1;
+  cursor: pointer;
+  transition:
+    background-color 280ms var(--ease-editorial),
+    border-color 280ms var(--ease-editorial),
+    color 280ms var(--ease-editorial),
+    transform 280ms var(--ease-editorial);
+}
+
+.kora-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.kora-btn--primary {
+  background-color: var(--accent);
+  color: #FAF8F3;
+}
+
+.kora-btn--primary:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.kora-btn--ink {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.kora-btn--ink:hover {
+  background-color: var(--accent);
+  color: #FAF8F3;
+}
+
+.kora-btn--ghost {
+  background-color: transparent;
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.kora-btn--ghost:hover {
+  background-color: var(--paper-deep);
+  border-color: var(--ink);
+}
+
+.kora-btn--sm {
+  padding: 10px 18px;
+  font-size: 13px;
+}
+
+.kora-btn--full {
+  width: 100%;
+}
+
+.kora-btn svg {
+  transition: transform 280ms var(--ease-editorial);
+}
+
+.kora-btn:hover svg {
+  transform: translateX(2px);
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+
+.kora-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background-color: rgba(245, 242, 235, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.kora-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 74px;
+  gap: 24px;
+}
+
+.kora-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kora-brand:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.kora-brand__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--rule-strong);
+  background-color: var(--paper-card);
+  color: var(--ink);
+  transition: border-color 300ms var(--ease-editorial), color 300ms var(--ease-editorial);
+}
+
+.kora-brand:hover .kora-brand__mark {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.kora-brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.kora-brand__name {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.kora-brand__sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.kora-nav {
+  display: none;
+  align-items: center;
+  gap: 32px;
+}
+
+.kora-nav__link {
+  position: relative;
+  padding: 4px 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-soft);
+  transition: color 240ms var(--ease-editorial);
+}
+
+.kora-nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--accent);
+  transition: width 280ms var(--ease-editorial);
+}
+
+.kora-nav__link:hover {
+  color: var(--ink);
+}
+
+.kora-nav__link:hover::after {
+  width: 100%;
+}
+
+.kora-header__actions {
+  display: none;
+}
+
+.kora-menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--rule-strong);
+  background-color: var(--paper-card);
+  cursor: pointer;
+}
+
+.kora-mobile-drawer {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  border-top: 1px solid transparent;
+  background-color: var(--paper);
+  transition:
+    max-height 360ms var(--ease-editorial),
+    opacity 300ms var(--ease-editorial),
+    border-color 300ms var(--ease-editorial);
+}
+
+.kora-mobile-drawer.is-open {
+  max-height: 360px;
+  opacity: 1;
+  border-top-color: var(--rule);
+}
+
+.kora-mobile-drawer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 24px 24px;
+}
+
+.kora-mobile-drawer__link {
+  padding: 11px 8px;
+  font-size: 16px;
+  border-bottom: 1px solid var(--rule-subtle);
+  color: var(--ink);
+}
+
+.kora-mobile-drawer__cta {
+  margin-top: 14px;
+}
+
+@media (min-width: 860px) {
+  .kora-nav {
+    display: flex;
+  }
+  .kora-header__actions {
+    display: flex;
+  }
+  .kora-menu-toggle,
+  .kora-mobile-drawer {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Hero Section — Book Editorial Spread
+   -------------------------------------------------------------------------- */
+
+.kora-hero {
+  padding: 36px 0 56px;
+}
+
+@media (min-width: 1024px) {
+  .kora-hero {
+    display: flex;
+    align-items: center;
+    min-height: calc(100dvh - 75px);
+    padding: 40px 0 56px;
+  }
+}
+
+.kora-hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 44px;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .kora-hero__grid {
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 64px;
+  }
+}
+
+.kora-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.kora-hero__meta-tag {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.kora-hero__meta-sep {
+  color: var(--rule-strong);
+}
+
+.kora-hero__title {
+  margin-top: 26px;
+  font-family: var(--font-serif);
+  font-size: clamp(38px, 4.7vw, 64px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.kora-hero__title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.kora-hero__lead {
+  margin-top: 22px;
+  max-width: 540px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.kora-hero__note {
+  margin-top: 12px;
+  max-width: 500px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.kora-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.kora-hero__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  max-width: 540px;
+}
+
+.kora-hero__fact-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.kora-hero__fact-val {
+  margin-top: 6px;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.kora-hero__fact-val--accent {
+  color: var(--accent);
+}
+
+.kora-hero__fact-desc {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* Right Editorial Plate (Real Film Photograph + Freshness Sheet) */
+
+.kora-plate {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.kora-plate__figure {
+  background-color: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 12px 12px 14px;
+}
+
+.kora-plate__frame {
+  overflow: hidden;
+  border-radius: 8px;
+  aspect-ratio: 4 / 3;
+  background-color: var(--paper-deep);
+}
+
+.kora-plate__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 700ms var(--ease-editorial);
+}
+
+.kora-plate__figure:hover .kora-plate__img {
+  transform: scale(1.02);
+}
+
+.kora-plate__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 0 4px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.kora-plate__caption-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+/* Quiet Lot-of-the-Day Editorial Card below photo */
+
+.kora-freshness {
+  background-color: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.kora-freshness__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule-subtle);
+}
+
+.kora-freshness__tabs {
+  display: inline-flex;
+  gap: 4px;
+  background-color: var(--paper-deep);
+  padding: 3px;
+  border-radius: 999px;
+}
+
+.kora-freshness__tab {
+  padding: 5px 11px;
+  border: none;
+  border-radius: 999px;
+  background-color: transparent;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background-color 240ms var(--ease-editorial), color 240ms var(--ease-editorial);
+}
+
+.kora-freshness__tab.is-active {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.kora-freshness__body {
+  margin-top: 14px;
+}
+
+.kora-freshness__lot-title {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.kora-freshness__lot-notes {
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.kora-freshness__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule-subtle);
+}
+
+.kora-freshness__batch {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--olive);
+}
+
+.kora-freshness__rest {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Section 2: Seasonal Lot Catalog (Editorial Two-Column Index)
+   -------------------------------------------------------------------------- */
+
+.kora-catalog {
+  padding: 86px 0 74px;
+  border-top: 1px solid var(--rule);
+}
+
+.kora-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (min-width: 900px) {
+  .kora-section-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.kora-section-head__copy {
+  max-width: 600px;
+}
+
+.kora-section-title {
+  margin-top: 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 3.6vw, 46px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.kora-section-desc {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.kora-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kora-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background-color: var(--paper-card);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition:
+    background-color 240ms var(--ease-editorial),
+    border-color 240ms var(--ease-editorial),
+    color 240ms var(--ease-editorial);
+}
+
+.kora-filter-btn:hover {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.kora-filter-btn.is-active {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.kora-filter-btn__count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.72;
+}
+
+.kora-selection-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 24px;
+  padding: 14px 20px;
+  border: 1px solid rgba(78, 94, 79, 0.3);
+  border-radius: 12px;
+  background-color: var(--olive-tint);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.kora-lot-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (min-width: 860px) {
+  .kora-lot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.kora-lot-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--rule);
+  transition: background-color 280ms var(--ease-editorial);
+}
+
+.kora-lot-row:last-child {
+  border-bottom: none;
+}
+
+@media (min-width: 860px) {
+  .kora-lot-row {
+    padding: 36px 34px 34px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .kora-lot-row:nth-child(even) {
+    padding: 36px 0 34px 34px;
+    border-left: 1px solid var(--rule);
+  }
+  .kora-lot-row:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+}
+
+.kora-lot-row.is-selected {
+  background-color: rgba(217, 119, 87, 0.045);
+}
+
+@media (min-width: 860px) {
+  .kora-lot-row.is-selected {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+.kora-lot-row__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kora-lot-row__codes {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.kora-lot-row__method {
+  padding: 3px 9px;
+  border-radius: 4px;
+  background-color: var(--paper-deep);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.kora-lot-row__sca {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--olive);
+}
+
+.kora-lot-row__title {
+  margin-top: 14px;
+  font-family: var(--font-serif);
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.18;
+  color: var(--ink);
+}
+
+.kora-lot-row__origin {
+  margin-top: 5px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.kora-lot-row__notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.kora-note-tag {
+  padding: 4px 11px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background-color: var(--paper-card);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.kora-lot-row__desc {
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* Hairline flavor profile bars */
+
+.kora-profile {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule-subtle);
+}
+
+.kora-profile__item-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.kora-profile__num {
+  font-family: var(--font-mono);
+  color: var(--ink-soft);
+}
+
+.kora-profile__track {
+  margin-top: 6px;
+  height: 3px;
+  width: 100%;
+  background-color: var(--paper-deep);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.kora-profile__fill {
+  height: 100%;
+  background-color: var(--ink);
+  border-radius: 2px;
+  transition: width 400ms var(--ease-editorial);
+}
+
+.kora-profile__fill--accent {
+  background-color: var(--accent);
+}
+
+.kora-lot-row__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.kora-lot-row__price {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.kora-lot-row__weight {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.kora-lot-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  background-color: var(--paper-card);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 240ms var(--ease-editorial),
+    border-color 240ms var(--ease-editorial),
+    color 240ms var(--ease-editorial);
+}
+
+.kora-lot-select:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.kora-lot-select.is-selected {
+  background-color: var(--olive);
+  border-color: var(--olive);
+  color: #FAF8F3;
+}
+
+/* --------------------------------------------------------------------------
+   Section 3: Subscription Calculator (Warm Linen Cloth Band)
+   -------------------------------------------------------------------------- */
+
+.kora-sub {
+  padding: 68px 0 92px;
+  background-color: var(--paper-deep);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.kora-sub__intro {
+  max-width: 620px;
+}
+
+.kora-sub__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  margin-top: 40px;
+  align-items: start;
+}
+
+@media (min-width: 980px) {
+  .kora-sub__grid {
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: 40px;
+  }
+}
+
+.kora-calc {
+  background-color: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+@media (min-width: 640px) {
+  .kora-calc {
+    padding: 36px;
+  }
+}
+
+.kora-calc__step-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+}
+
+.kora-choice-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 580px) {
+  .kora-choice-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.kora-choice-grid--weights {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.kora-choice-card {
+  padding: 15px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background-color: var(--paper);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 240ms var(--ease-editorial),
+    background-color 240ms var(--ease-editorial),
+    color 240ms var(--ease-editorial);
+}
+
+.kora-choice-card:hover {
+  border-color: var(--rule-strong);
+}
+
+.kora-choice-card.is-active {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.kora-choice-card--accent.is-active {
+  background-color: var(--accent-tint);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.kora-choice-card__title {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.kora-choice-card__serif {
+  font-family: var(--font-serif);
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.kora-choice-card__sub {
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.kora-choice-card.is-active .kora-choice-card__sub {
+  color: rgba(245, 242, 235, 0.72);
+}
+
+.kora-choice-card--accent.is-active .kora-choice-card__sub {
+  color: var(--ink-soft);
+}
+
+.kora-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kora-pill-btn {
+  padding: 9px 15px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background-color: var(--paper);
+  font-size: 13px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition:
+    background-color 220ms var(--ease-editorial),
+    border-color 220ms var(--ease-editorial),
+    color 220ms var(--ease-editorial);
+}
+
+.kora-pill-btn:hover {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.kora-pill-btn.is-active {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* Summary Sheet */
+
+.kora-receipt {
+  background-color: var(--ink);
+  color: var(--paper);
+  border-radius: 16px;
+  padding: 30px 28px;
+}
+
+@media (min-width: 980px) {
+  .kora-receipt {
+    position: sticky;
+    top: 98px;
+    padding: 34px 32px;
+  }
+}
+
+.kora-receipt__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(245, 242, 235, 0.14);
+}
+
+.kora-receipt__title {
+  margin-top: 6px;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.kora-receipt__discount {
+  padding: 5px 10px;
+  border: 1px solid rgba(217, 119, 87, 0.45);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #EE9B7E;
+}
+
+.kora-receipt__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 22px;
+  font-size: 14px;
+}
+
+.kora-receipt__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.kora-receipt__row dt {
+  color: rgba(245, 242, 235, 0.62);
+}
+
+.kora-receipt__row dd {
+  text-align: right;
+  font-weight: 500;
+}
+
+.kora-receipt__total {
+  margin-top: 24px;
+  padding: 20px 0;
+  border-top: 1px solid rgba(245, 242, 235, 0.14);
+  border-bottom: 1px solid rgba(245, 242, 235, 0.14);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.kora-receipt__price {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.kora-receipt__old {
+  margin-left: 10px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: rgba(245, 242, 235, 0.45);
+  text-decoration: line-through;
+}
+
+.kora-receipt__per-cup {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #A8C0AA;
+}
+
+.kora-receipt__perks {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  color: rgba(245, 242, 235, 0.78);
+}
+
+.kora-receipt__cta {
+  margin-top: 24px;
+}
+
+/* --------------------------------------------------------------------------
+   Section 4: Roastery Story & Film Spread
+   -------------------------------------------------------------------------- */
+
+.kora-story {
+  padding: 88px 0 80px;
+}
+
+.kora-story__spread {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .kora-story__spread {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 56px;
+  }
+}
+
+.kora-story__figure {
+  background-color: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 12px 12px 14px;
+}
+
+.kora-story__img-wrap {
+  overflow: hidden;
+  border-radius: 8px;
+  aspect-ratio: 4 / 3;
+  background-color: var(--paper-deep);
+}
+
+.kora-story__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease-editorial);
+}
+
+.kora-story__figure:hover .kora-story__img {
+  transform: scale(1.02);
+}
+
+.kora-story__caption {
+  margin-top: 12px;
+  padding: 0 4px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.kora-story__essay p + p {
+  margin-top: 14px;
+}
+
+.kora-story__paragraph {
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+
+.kora-story__notes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin-top: 56px;
+  border-top: 1px solid var(--rule);
+}
+
+@media (min-width: 768px) {
+  .kora-story__notes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.kora-note-item {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (min-width: 768px) {
+  .kora-note-item {
+    padding: 30px 32px 30px 0;
+  }
+  .kora-note-item:nth-child(even) {
+    padding: 30px 0 30px 32px;
+    border-left: 1px solid var(--rule);
+  }
+}
+
+.kora-note-item__head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.kora-note-item__roman {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--accent);
+}
+
+.kora-note-item__title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.kora-note-item__sub {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.kora-note-item__text {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Section 5: Tasting Pack & Subscription Order Form
+   -------------------------------------------------------------------------- */
+
+.kora-order {
+  padding: 68px 0 100px;
+  border-top: 1px solid var(--rule);
+}
+
+.kora-order__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .kora-order__grid {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 56px;
+  }
+}
+
+.kora-tasting-card {
+  margin-top: 28px;
+  padding: 24px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background-color: var(--paper-card);
+}
+
+.kora-tasting-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule-subtle);
+}
+
+.kora-tasting-card__title {
+  margin-top: 4px;
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 500;
+}
+
+.kora-tasting-card__price {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.kora-tasting-card__list {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.kora-tasting-card__li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.kora-tasting-card__check {
+  margin-top: 3px;
+  flex-shrink: 0;
+  color: var(--olive);
+}
+
+.kora-selected-lots {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule-subtle);
+}
+
+.kora-selected-lots__chips {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.kora-form-box {
+  background-color: var(--paper-card);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 28px;
+}
+
+@media (min-width: 640px) {
+  .kora-form-box {
+    padding: 36px;
+  }
+}
+
+.kora-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background-color: var(--paper);
+}
+
+.kora-mode-switch__btn {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 999px;
+  background-color: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background-color 240ms var(--ease-editorial), color 240ms var(--ease-editorial);
+}
+
+.kora-mode-switch__btn.is-active {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.kora-sub-banner {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(78, 94, 79, 0.25);
+  background-color: var(--olive-tint);
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.kora-field-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+@media (min-width: 600px) {
+  .kora-field-grid--2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.kora-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.kora-field--spaced {
+  margin-top: 18px;
+}
+
+.kora-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.kora-label__opt {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+.kora-input,
+.kora-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background-color: var(--paper);
+  font-size: 14px;
+  color: var(--ink);
+  transition: border-color 220ms var(--ease-editorial), background-color 220ms var(--ease-editorial);
+}
+
+.kora-input::placeholder,
+.kora-textarea::placeholder {
+  color: var(--ink-muted);
+}
+
+.kora-input:focus,
+.kora-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background-color: var(--paper-card);
+}
+
+.kora-textarea {
+  resize: vertical;
+  min-height: 76px;
+}
+
+.kora-form-error {
+  margin-top: 16px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(217, 119, 87, 0.4);
+  background-color: var(--accent-tint);
+  font-size: 13px;
+  color: #9A3F21;
+}
+
+.kora-form-foot {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.kora-form-disclaimer {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* Order Confirmed State */
+
+.kora-success__title {
+  margin-top: 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 500;
+  line-height: 1.18;
+}
+
+.kora-success__lead {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.kora-success__summary {
+  margin-top: 22px;
+  padding: 20px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background-color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  font-size: 14px;
+}
+
+.kora-success__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.kora-success__row dt {
+  color: var(--ink-muted);
+}
+
+.kora-success__row dd {
+  text-align: right;
+  font-weight: 500;
+}
+
+.kora-success__row--total {
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.kora-success__price {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  color: var(--accent);
+}
+
+.kora-success__reset {
+  margin-top: 22px;
+}
+
+/* --------------------------------------------------------------------------
+   Footer — Editorial Colophon
+   -------------------------------------------------------------------------- */
+
+.kora-footer {
+  padding: 46px 0 56px;
+  border-top: 1px solid var(--rule);
+  background-color: var(--paper);
+}
+
+.kora-footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+@media (min-width: 768px) {
+  .kora-footer__grid {
+    grid-template-columns: 1.3fr 0.8fr 1fr;
+    gap: 48px;
+  }
+}
+
+.kora-footer__about {
+  margin-top: 14px;
+  max-width: 340px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.kora-footer__col-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.kora-footer__links {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.kora-footer__links a:hover {
+  color: var(--accent);
+}
+
+.kora-footer__bottom {
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.kora-footer__badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink-soft);
+}
